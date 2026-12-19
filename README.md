@@ -5,7 +5,7 @@
 
 Most web forms still make people type city + state + country by hand.  
 All 1 really needs is st.address and zip. use this **Skip-to-Zip** then your form filler, client  
-can fill st.address and zip and the form will complete the rest. 
+can fill st.address and zip and the form will complete the rest.   
 Add this to your form dev and your clients will be so happy with this efficiency hack.  
 
 Drop a few lines into your form and the location fields auto-complete.  
