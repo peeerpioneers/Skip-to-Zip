@@ -4,7 +4,9 @@
 > One tiny snippet. User types a ZIP / postal code → city, state, and country fill themselves.
 
 Most web forms still make people type city + state + country by hand.  
-That's lazy. **Skip-to-Zip** is the opposite of lazy.
+All 1 really needs is st.address and zip. use this **Skip-to-Zip** then your form filler, client  
+can fill st.address and zip and the form will complete the rest. 
+Add this to your form dev and your clients will be so happy with this efficiency hack.  
 
 Drop a few lines into your form and the location fields auto-complete.  
 No account. No API key. Free forever (powered by the excellent [zippopotam.us](https://www.zippopotam.us)).
