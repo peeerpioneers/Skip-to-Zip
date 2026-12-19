@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>skip.zip – demo</title>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, sans-serif;
+      color-scheme: light dark;
+    }
+    body {
+      max-width: 420px;
+      margin: 3rem auto;
+      padding: 0 1.25rem;
+      line-height: 1.5;
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+    p.lead { color: #666; margin-top: 0; }
+    label { display: block; margin-top: 1rem; font-weight: 600; font-size: 0.9rem; }
+    input, select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      margin-top: 0.3rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    input:focus { outline: 2px solid #4f46e5; border-color: transparent; }
+    .status {
+      margin-top: 1.25rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: #f3f4f6;
+    }
+    .status.ok { background: #d1fae5; color: #065f46; }
+    .status.err { background: #fee2e2; color: #991b1b; }
+    footer { margin-top: 2.5rem; font-size: 0.8rem; color: #888; }
+    a { color: #4f46e5; }
+  </style>
+</head>
+<body>
+  <h1>skip.zip</h1>
+  <p class="lead">Type a US ZIP code and watch the fields fill.</p>
+
+  <form id="address-form" onsubmit="return false;">
+    <label for="zip">ZIP / Postal code</label>
+    <input type="text" id="zip" name="zip" placeholder="e.g. 90210" autocomplete="postal-code" maxlength="10" />
+
+    <label for="city">City</label>
+    <input type="text" id="city" name="city" placeholder="City" autocomplete="address-level2" />
+
+    <label for="state">State</label>
+    <input type="text" id="state" name="state" placeholder="State" autocomplete="address-level1" />
+
+    <label for="country">Country</label>
+    <input type="text" id="country" name="country" placeholder="Country" autocomplete="country-name" />
+  </form>
+
+  <div id="status" class="status">Waiting for a ZIP…</div>
+
+  <footer>
+    Powered by <a href="https://www.zippopotam.us" target="_blank" rel="noopener">zippopotam.us</a><br />
+    <a href="https://github.com/peeerpioneers/Skip-to-Zip">Skip-to-Zip on GitHub</a>
+  </footer>
+
+  <script src="skip-zip.js"></script>
+  <script>
+    const statusEl = document.getElementById('status');
+
+    SkipZip.init({
+      zip: '#zip',
+      city: '#city',
+      state: '#state',
+      country: '#country',
+      countryCode: 'us',
+      onLoading: (loading) => {
+        if (loading) {
+          statusEl.textContent = 'Looking up…';
+          statusEl.className = 'status';
+        }
+      },
+      onSuccess: (data) => {
+        const place = data.places[0];
+        statusEl.textContent = `Found: ${place['place name']}, ${place['state abbreviation']}`;
+        statusEl.className = 'status ok';
+      },
+      onError: (err) => {
+        statusEl.textContent = err.message || 'Not found';
+        statusEl.className = 'status err';
+      }
+    });
+  </script>
+</body>
+</html>
