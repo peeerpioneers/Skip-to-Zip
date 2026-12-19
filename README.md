@@ -1,5 +1,5 @@
 # Skip-to-Zip
-# Skip-to-Zip
+
 
 > One tiny snippet. User types a ZIP / postal code → city, state, and country fill themselves.
 
