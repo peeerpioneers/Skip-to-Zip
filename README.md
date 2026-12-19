@@ -89,6 +89,6 @@ Just change the `countryCode`.
 Feel free to star, fork, improve, or just copy-paste into your next form.  
 Let’s make fewer people type “Beverly Hills, CA” by hand in 2026.
 
----
+--- this code was written with Grok.Ai kind assistance. 
 
 MIT License – do whatever you want with it.
